@@ -1,33 +1,85 @@
-Welcome to the ABA wiki!
+## Welcome to the ABA wiki!
+
+The wiki is the home for documentation on this project. Please update it if you change anything that will require documentation!
+
+Please read (and re-read) the [Workflow guide](/matai-2020/foodlist/wiki/Workflow/) for a step-by-step of how to manage your work during this experience.
+
+We expect that any code you push will:
+- follow the [Coding style guide](/matai-2020/foodlist/wiki/Coding-style-guide/).
+- be fully-tested
+- not include comments or `console` statements
+- don't `git add .`! You should know **exactly** what lines of code you are committing
+- be production-ready!
 
 
-## When beginning a ticket
-
-1. Assign yourself to the ticket.
-1. Read the *whole* ticket, then check the [Wiki] if additional information is required.
-1. If you need any further clarification about how the ticket should be worked on, speak to your final project team members.
-1. When you feel you have all the information needed to commence development, move the ticket to **In Progress**.
-1. Remember to add a black estimate tag/time estimation label to the ticket. Estimate how long you think it will take to complete (1-10).
-1. `git pull` latest on the `dev` branch.
-1. Create a new branch with the following naming: `[issue-number]-[brief-title-in-kebab-case]`,
-e.g:
-`5-create-income-component`
+Happy coding 😄
 
 
-## When finishing a ticket
-
-1. Check that your work is fully tested. You didn't forget to write tests, did you?
-1. `git pull origin dev` into your branch.
-1. Handle any merge conflicts, check all tests are *passing* and then push your branch to GitHub.
-1. Get a review done by one of your team members;
-   + Sit alongside a team member to review your code and merge changes.  
+***
 
 
-## Once your PR is complete
+## End to End Testing
 
-1. Add a white _actual_ tag to the ticket to indicate how long it took to complete.
-1. You can now click the magic green **Merge** button! Merge your code into `dev` 😁.
-1. Delete your branch.
-1. Celebrate! But not for too long, there's more work to do yet! 😉
-1. Take a look at other **Open** and unassigned tickets in preparation for what you might work on next. 
-1. Ask your other team members what ticket needs to be address next, THINK MVP.
+End to End testing allows you to replicate user behavior on your application and verify that everything works as it should. In this application E2E testing is using the tool [cypress](https://www.cypress.io/). There is an overview of the tool in the [how it works section](https://www.cypress.io/how-it-works) and detailed documentation is available [here including how to write a test](https://docs.cypress.io/guides/overview/why-cypress.html#In-a-nutshell).
+
+Cypress “contains” 2 different JavaScript testing frameworks:  
+* Mocha (to organize tests),  
+* Chai (to write assertions). 
+
+describe() – it is for grouping test cases – I think we can call it test suite,  
+it() – it is individual test case, and it is “inside” test suite (describe()),  
+before(), beforeEach(), after(), afterEach() – hooks to execute test preconditions or postconditions (eg. “beforeEach” means it will be run before each it() test, “afterEach” after each it() test).
+
+**Set up**
+
+Initial test set up, do this only once:
+
+Install cypress locally as a dev dependency
+`npm install cypress --save-dev`
+
+- Update `cypress.json` with the baseURL
+
+- Add folders including videos and screenshots to .gitinore file
+https://docs.cypress.io/guides/core-concepts/writing-and-organizing-tests.html#Configuring-Folder-Structure
+
+- Move the cypress folder to the test folder and update `cypress.json` with the new folder paths:
+
+`{  
+  "baseUrl": "http://localhost:3000",  
+  "fixturesFolder": "tests/cypress/fixtures",  
+  "integrationFolder": "tests/cypress/integration",  
+  "pluginsFile": "tests/cypress/plugins/index.js",  
+  "supportFile": "tests/cypress/support/index.js",  
+  "videosFolder": "tests/cypress/videos",  
+  "screenshotsFolder": "tests/cypress/screenshots"  
+}
+
+- Delete cypress examples folder so that these do not run in CI
+
+- Exclude e2e tests from `npm run test` by adding the following to `package.json`
+
+`  "jest": {
+    "testPathIgnorePatterns": ["/node_modules/", "/tests/cypress/"]
+  },
+`
+- Set up GitHub actions to run the E2E cypress tests following [this tutorial](https://andreybleme.com/2020-02-29/continuous-Integration-with-github-actions-and-cypress-end-to-end-tests/). Install and use [cypress-io/github-action](cypress-io/github-action). Tests can be run for  browsers including Chrome, Edge, Firefox
+
+**Write new Tests**
+
+- Add your new test file to new folder cypress/integration in code editor. 
+
+Here is a [simple tutorial](https://www.valentinog.com/blog/cypress/) for writing and stubbing tests for a form.
+
+
+**Run Tests**
+
+1. Run E2E tests locally in a GUI to get a real time view, ie using the Cypress Test Runner:
+
+- Run app`npm run dev`
+- Run cypress server `npx cypress open`
+- Click test file to run in cypress server
+
+2.  Run e2e using Cypress CLI
+
+- Run using `npx cypress run`
+- Run using npm script: `npm run e2e` (todo)
