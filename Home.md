@@ -2,7 +2,7 @@
 
 The wiki is the home for documentation on this project. Please update it if you change anything that will require documentation!
 
-Please read (and re-read) the [Workflow guide](/matai-2020/foodlist/wiki/Workflow/) for a step-by-step of how to manage your work during this experience.
+Please read (and re-read) the [Workflow guide](/matai-2020/ABA/wiki/Workflow-Guide/) for a step-by-step of how to manage your work during this experience.
 
 We expect that any code you push will:
 - follow the [Coding style guide](/matai-2020/foodlist/wiki/Coding-style-guide/).
