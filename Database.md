@@ -26,9 +26,9 @@
 { 
     id: 9,
     userId: 9,
-    incomes: [{amount: 40000, occurrence: annual}, {amount: 20000, occurrence: null}]
-    expenses: [{name: 'rent', amount: 500, category: accommodation, occurrence: weekly, date: ???}, {name: 'food', amount: 150, category: living, occurrence: weekly, date: ???}]
-   
+    incomes: [{amount: 40000, occurrence: annual}, {amount: 20000, occurrence: null}],
+    expenses: [{name: 'rent', amount: 500, category: accommodation, occurrence: weekly, date: ???}, {name: 'food', amount: 150, category: 
+              living, occurrence: weekly, date: ???}] 
 }
 ```
 
