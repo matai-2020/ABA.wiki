@@ -38,10 +38,10 @@
 
 ```js
 { 
-    id: 28???,
-    userId: 28???,
-    incomes: [{amount: 40000, occurrence: annual}, {amount: 20000, occurrence: null}]
-    expenses: [{name: 'rent', amount: 500, category: accommodation, occurrence: weekly, date: ???}, {name: 'food', amount: 150, category: living, occurrence: weekly, date: ???}]
+    userId: 28,
+    incomes: [{amount: 40000, occurrence: annual}, {amount: 20000, occurrence: null}],
+    expenses: [{name: 'rent', amount: 500, category: accommodation, occurrence: weekly, date: ???}, {name: 'food', amount: 150, category: 
+               living, occurrence: weekly, date: ???}]
    
 }
 ```
